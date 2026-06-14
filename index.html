@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="demo-label">DEMO</div>
+    <div class="title-row">
+      <h1>📊 Dashboard</h1>
+      <span class="rev-label">REV CODING</span>
+    </div>
+  </div>
+
+  <div id="overview" class="card">
+    <h2>🏠 Overview</h2>
+    <div id="overviewContent"></div>
+  </div>
+
+  <div id="homeScreen">
+    <button class="menu-btn" onclick="showSection('weatherSection')">🌤 Weather</button>
+    <button class="menu-btn" onclick="showSection('habitsSection')">⏰ Habits</button>
+    <button class="menu-btn" onclick="showSection('notesSection')">📝 Notes</button>
+    <button class="menu-btn" onclick="showSection('calendarSection')">📅 Calendar</button>
+    <button class="menu-btn" onclick="enableNotifications()">🔔 Enable Notifications</button>
+    <button class="menu-btn" onclick="exportData()">📦 Export Backup</button>
+  </div>
+
+  <section id="weatherSection" class="card hidden">
+    <button onclick="goHome()">⬅ Back</button>
+    <h2>🌤 Roermond Weather</h2>
+    <button onclick="loadWeather()">Refresh Weather</button>
+    <div id="weather">Loading...</div>
+  </section>
+
+  <section id="habitsSection" class="card hidden">
+    <button onclick="goHome()">⬅ Back</button>
+    <h2>⏰ Habits</h2>
+
+    <input id="habitName" placeholder="Habit name">
+    <input id="habitHour" type="number" placeholder="Hour 0-23">
+    <input id="habitMinute" type="number" placeholder="Minute 0-59">
+
+    <button onclick="addHabit()">Add Habit</button>
+    <ul id="habitsList"></ul>
+  </section>
+
+  <section id="notesSection" class="card hidden">
+    <button onclick="goHome()">⬅ Back</button>
+    <h2>📝 Notes</h2>
+
+    <input id="noteSearch" placeholder="Search notes..." oninput="renderNotes()">
+    <input id="noteInput" placeholder="Write note...">
+
+    <button onclick="addNote()">Add Note</button>
+    <ul id="notesList"></ul>
+  </section>
+
+  <section id="calendarSection" class="card hidden">
+    <button onclick="goHome()">⬅ Back</button>
+    <h2>📅 Weekly Calendar</h2>
+
+    <select id="daySelect">
+      <option>Monday</option>
+      <option>Tuesday</option>
+      <option>Wednesday</option>
+      <option>Thursday</option>
+      <option>Friday</option>
+      <option>Saturday</option>
+      <option>Sunday</option>
+    </select>
+
+    <input id="eventTime" type="time">
+    <input id="eventName" placeholder="Event name">
+
+    <button onclick="addCalendarEvent()">Add Event</button>
+    <div id="weeklyCalendar"></div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
